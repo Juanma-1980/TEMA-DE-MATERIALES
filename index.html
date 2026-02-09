@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Tecnología: Los Materiales</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: auto; padding: 20px; background-color: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .texto-teoria { background: #eef7ff; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 30px; }
+        .pregunta { margin-bottom: 25px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        button { padding: 10px; cursor: pointer; border: 1px solid #3498db; background: white; border-radius: 4px; transition: 0.3s; }
+        button:hover:not([disabled]) { background: #3498db; color: white; }
+        button:disabled { cursor: not-allowed; opacity: 0.6; }
+        .correcto { background-color: #2ecc71 !important; color: white; }
+        .incorrecto { background-color: #e74c3c !important; color: white; }
+        #resultado-final { font-size: 1.2em; font-weight: bold; text-align: center; margin-top: 20px; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tema 3: Materiales de Uso Tecnológico</h1>
+    
+    <div class="texto-teoria">
+        <h2>1. Materias Primas y Materiales</h2>
+        <p>Los <strong>recursos naturales</strong> son todo aquello que obtenemos de la naturaleza y nos es útil, como un bosque o el agua. De ellos extraemos las <strong>materias primas</strong> (un árbol o una roca), que pueden ser de origen mineral, vegetal o animal.</p>
+        <p>Los <strong>materiales</strong> son los productos obtenidos tras transformar las materias primas para fabricar objetos tecnológicos. Por ejemplo, de un tronco (materia prima) obtenemos madera (material) para fabricar una mesa.</p>
+        <h2>2. Propiedades de los Materiales</h2>
+        <p>Cada material se comporta de forma distinta ante estímulos externos. Por ejemplo, la <strong>elasticidad</strong> permite a un cuerpo recuperar su forma tras estirarse, mientras que la <strong>fragilidad</strong> define a los materiales que se rompen en añicos sin deformarse, como el cristal.</p>
+    </div>
+
+    <div id="quiz">
+        </div>
+
+    <div id="resultado-final"></div>
+</div>
+
+<script>
+    const preguntas = [
+        {
+            p: "¿Cuál es el origen de materias primas como el petróleo o el gas natural?",
+            o: ["Vegetal", "Mineral", "Animal", "Sintético"],
+            c: 1
+        },
+        {
+            p: "Si un material se utiliza tal y como se encuentra en la naturaleza sin apenas modificaciones, es un material:",
+            o: ["Transformado", "Sintético", "Natural", "Industrial"],
+            c: 2
+        },
+        {
+            p: "¿Cómo se llama la propiedad de un material de romperse en añicos sin deformarse?",
+            o: ["Tenacidad", "Plasticidad", "Ductilidad", "Fragilidad"],
+            c: 3
+        },
+        {
+            p: "Los materiales que pueden volver a usarse indefinidamente (como el vidrio) se denominan:",
+            o: ["Tóxicos", "Reciclables", "Biodegradables", "Renovables"],
+            c: 1
+        },
+        {
+            p: "¿Qué propiedad describe la oposición de un cuerpo a ser rayado o cortado?",
+            o: ["Dureza", "Rigidez", "Resistencia", "Fusibilidad"],
+            c: 0
+        }
+    ];
+
+    let puntuacion = 0;
+    let respondidas = 0;
+
+    function cargarQuiz() {
+        const quizContainer = document.getElementById('quiz');
+        preguntas.forEach((pregunta, index) => {
+            const div = document.createElement('div');
+            div.className = 'pregunta';
+            div.innerHTML = `<p><strong>${index + 1}. ${pregunta.p}</strong></p>`;
+            
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+            
+            pregunta.o.forEach((opcion, i) => {
+                const btn = document.createElement('button');
+                btn.innerText = opcion;
+                btn.onclick = () => verificarRespuesta(index, i, btn);
+                opcionesDiv.appendChild(btn);
+            });
+            
+            div.appendChild(opcionesDiv);
+            quizContainer.appendChild(div);
+        });
+    }
+
+    function verificarRespuesta(pregIdx, optIdx, btn) {
+        const botones = btn.parentElement.querySelectorAll('button');
+        botones.forEach(b => b.disabled = true);
+        
+        if (optIdx === preguntas[pregIdx].c) {
+            btn.classList.add('correcto');
+            puntuacion++;
+            alert("¡Correcto!");
+        } else {
+            btn.classList.add('incorrecto');
+            botones[preguntas[pregIdx].c].classList.add('correcto');
+            alert("Incorrecto.");
+        }
+        
+        respondidas++;
+        if (respondidas === preguntas.length) {
+            document.getElementById('resultado-final').innerText = 
+                `Has terminado. Nota final: ${puntuacion} / ${preguntas.length}`;
+        }
+    }
+
+    cargarQuiz();
+</script>
+
+</body>
+</html>
